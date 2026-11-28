@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08111f">
+<title>RESQGRID | Emergency Response Simulator</title>
+<link rel="stylesheet" href="./styles/style.css">
+</head>
+
+<body>
+<div class="app-shell">
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">R</div>
+    <div>
+      <h1>RESQGRID</h1>
+      <small>EMERGENCY RESPONSE SIMULATOR</small>
+    </div>
+  </div>
+
+  <div class="top-actions">
+    <span class="demo-tag">● DEMO ENVIRONMENT</span>
+    <button id="resetBtn" class="ghost">Reset</button>
+  </div>
+</header>
+
+<main class="layout">
+
+<section class="main-panel">
+
+<div class="section-head">
+  <div>
+    <p class="eyebrow">COMMAND OVERVIEW</p>
+    <h2>Response simulation</h2>
+  </div>
+  <div class="live-chip">SIMULATION READY</div>
+</div>
+
+<div class="controls">
+
+<label>
+Scenario
+<select id="scenario">
+<option value="flood">Flood scenario</option>
+<option value="heat">Extreme heat</option>
+<option value="storm">Severe storm</option>
+</select>
+</label>
+
+<label>
+Severity
+<select id="severity">
+<option value="1">Level 1 · Low</option>
+<option value="2" selected>Level 2 · Moderate</option>
+<option value="3">Level 3 · High</option>
+</select>
+</label>
+
+<button id="runBtn" class="primary">
+▶ Run simulation
+</button>
+
+</div>
+
+<div class="map-card">
+
+<div class="map-title">
+<span>SIMULATED CITY MAP</span>
+<span class="map-legend">
+<i class="legend danger"></i> Impact
+<i class="legend safe"></i> Safe zone
+</span>
+</div>
+
+<div id="map" class="map">
+
+<svg viewBox="0 0 700 440">
+
+<defs>
+<pattern id="blocks" width="110" height="90"
+patternUnits="userSpaceOnUse">
+
+<rect x="8" y="8" width="80" height="64"
+rx="8" fill="#16283b" stroke="#29425a"/>
+
+<rect x="24" y="20" width="20" height="16"
+rx="3" fill="#20384e"/>
+
+<rect x="54" y="40" width="20" height="16"
+rx="3" fill="#20384e"/>
+
+</pattern>
+</defs>
+
+<rect width="700" height="440" fill="#0a1724"/>
+<rect width="700" height="440" fill="url(#blocks)"/>
+
+<path d="M0 110 H700 M0 240 H700 M0 350 H700
+M130 0 V440 M300 0 V440 M480 0 V440 M610 0 V440"
+stroke="#71869a" stroke-width="12" opacity=".35"/>
+
+<path d="M0 200 Q130 140 220 230 T430 215 T700 250"
+stroke="#2e80c7" stroke-width="32" fill="none" opacity=".45"/>
+
+<g id="zones">
+
+<circle cx="160" cy="80" r="28" class="safe-circle"/>
+<text x="160" y="84" text-anchor="middle" class="map-label">SAFE 1</text>
+
+<circle cx="560" cy="330" r="28" class="safe-circle"/>
+<text x="560" y="334" text-anchor="middle" class="map-label">SAFE 2</text>
+
+<circle cx="370" cy="140" r="44" class="impact-circle"/>
+<text x="370" y="144" text-anchor="middle" class="map-label">IMPACT</text>
+
+<circle cx="450" cy="280" r="34" class="impact-circle" opacity=".7"/>
+
+</g>
+
+<g id="markers"></g>
+
+</svg>
+
+<div class="map-foot">
+Illustrative map · Not for real emergency navigation
+</div>
+
+</div>
+</div>
+
+<div class="results">
+
+<div class="result-card">
+<span>Impact estimate</span>
+<strong id="impact">—</strong>
+<small>Simulated affected units</small>
+</div>
+
+<div class="result-card">
+<span>Safe zones</span>
+<strong>2</strong>
+<small>Illustrative locations</small>
+</div>
+
+<div class="result-card">
+<span>Resources</span>
+<strong id="resourceTotal">120</strong>
+<small>Demo units available</small>
+</div>
+
+<div class="result-card">
+<span>Scenario status</span>
+<strong id="status">Ready</strong>
+<small id="statusNote">Run to update</small>
+</div>
+
+</div>
+
+</section>
+
+<aside class="side-panel">
+
+<div class="side-card">
+<p class="eyebrow">RESOURCE SNAPSHOT</p>
+<h3>Demo inventory</h3>
+
+<div class="resource">
+<div><span>Relief kits</span><b id="kits">60</b></div>
+<div class="bar"><i style="width:80%"></i></div>
+</div>
+
+<div class="resource">
+<div><span>Water units</span><b id="water">40</b></div>
+<div class="bar blue"><i style="width:65%"></i></div>
+</div>
+
+<div class="resource">
+<div><span>Medical kits</span><b id="medical">20</b></div>
+<div class="bar orange"><i style="width:40%"></i></div>
+</div>
+
+</div>
+
+<div class="side-card">
+<p class="eyebrow">SIMULATION LOG</p>
+<h3>Activity timeline</h3>
+
+<ol id="timeline" class="timeline">
+<li><span>System</span>Simulation initialized.</li>
+</ol>
+
+</div>
+
+<div class="side-card offline">
+
+<p class="eyebrow">EXPERIMENTAL MODULE</p>
+<h3>Offline Connect</h3>
+
+<p>
+Device-to-device connectivity is a planned experiment.
+This demo does not send messages over Bluetooth.
+</p>
+
+<button class="ghost full" id="offlineBtn">
+View module status
+</button>
+
+<div id="offlineStatus" class="offline-status" hidden>
+Not connected
+</div>
+
+</div>
+
+</aside>
+
+</main>
+
+<footer>
+RESQGRID · Educational prototype · All scenarios and figures are simulated.
+</footer>
+
+</div>
+
+<script type="module" src="./src/main.js"></script>
+
+</body>
+  </html>
