@@ -1,0 +1,434 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #07101b;
+  color: #e8f1fa;
+  font-family: Inter, system-ui, Arial, sans-serif;
+  min-height: 100vh;
+}
+
+.app-shell {
+  max-width: 1500px;
+  margin: auto;
+  padding: 22px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0 22px;
+  border-bottom: 1px solid #203044;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #24b6a3, #3978dc);
+  font-weight: 900;
+  font-size: 22px;
+}
+
+.brand h1 {
+  font-size: 20px;
+  letter-spacing: 2px;
+  margin: 0;
+}
+
+.brand small {
+  font-size: 10px;
+  color: #8ea5bb;
+  letter-spacing: 1.5px;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.demo-tag,
+.live-chip {
+  font-size: 11px;
+  color: #5fe0b1;
+  background: #102a29;
+  border: 1px solid #235349;
+  border-radius: 30px;
+  padding: 9px 12px;
+}
+
+.ghost,
+.primary {
+  padding: 11px 16px;
+  border-radius: 10px;
+  border: 1px solid #30465b;
+  color: #dbe9f8;
+  background: #122033;
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.primary {
+  background: #218bca;
+  border-color: #218bca;
+  color: #fff;
+}
+
+.ghost:hover,
+.primary:hover {
+  filter: brightness(1.15);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.main-panel,
+.side-panel {
+  min-width: 0;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 1.8px;
+  color: #82a1bb;
+  margin: 0 0 7px;
+}
+
+.section-head h2 {
+  font-size: 25px;
+  margin: 0;
+}
+
+.controls {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  background: #101d2b;
+  border: 1px solid #24374b;
+  padding: 16px;
+  border-radius: 14px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #8ea5bb;
+  font-size: 12px;
+  flex: 1;
+  min-width: 140px;
+}
+
+select {
+  background: #0a1421;
+  border: 1px solid #2a4056;
+  color: #f0f5fa;
+  border-radius: 9px;
+  padding: 11px;
+  font-size: 14px;
+}
+
+.map-card,
+.side-card,
+.result-card {
+  background: #101d2b;
+  border: 1px solid #24374b;
+  border-radius: 15px;
+}
+
+.map-card {
+  overflow: hidden;
+}
+
+.map-title {
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #9bb3c9;
+}
+
+.map {
+  position: relative;
+}
+
+.map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 300px;
+}
+
+.safe-circle {
+  fill: #23b99c;
+  stroke: #b6fff0;
+  stroke-width: 2;
+}
+
+.impact-circle {
+  fill: #e45757;
+  stroke: #ffb7a5;
+  stroke-width: 2;
+}
+
+.map-label {
+  font-size: 11px;
+  fill: white;
+  font-weight: 700;
+}
+
+.map-legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  letter-spacing: 0;
+}
+
+.legend {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.legend.danger {
+  background: #e45757;
+}
+
+.legend.safe {
+  background: #23b99c;
+}
+
+.map-foot {
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  font-size: 10px;
+  color: #9db3c8;
+  background: #08111dce;
+  padding: 6px 8px;
+  border-radius: 6px;
+}
+
+.results {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.result-card {
+  padding: 16px;
+}
+
+.result-card span,
+.result-card small {
+  display: block;
+  color: #93abc0;
+  font-size: 12px;
+}
+
+.result-card strong {
+  display: block;
+  font-size: 25px;
+  margin: 9px 0;
+}
+
+.side-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.side-card {
+  padding: 18px;
+}
+
+.side-card h3 {
+  margin: 0 0 20px;
+  font-size: 17px;
+}
+
+.resource {
+  margin: 15px 0;
+}
+
+.resource > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #b6c8d8;
+  margin-bottom: 8px;
+}
+
+.bar {
+  height: 7px;
+  border-radius: 10px;
+  background: #24364a;
+  overflow: hidden;
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  background: #44c5a3;
+  border-radius: 10px;
+}
+
+.bar.blue i {
+  background: #4297e8;
+}
+
+.bar.orange i {
+  background: #e7a456;
+}
+
+.timeline {
+  padding-left: 18px;
+  color: #bacbd9;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.timeline li {
+  padding: 0 0 14px 5px;
+  border-left: 1px solid #33495e;
+  list-style: none;
+  position: relative;
+}
+
+.timeline li:before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: 5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #40c3a4;
+}
+
+.timeline li span {
+  display: block;
+  color: #6f91ad;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.offline p {
+  color: #9ab0c4;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.full {
+  width: 100%;
+}
+
+.offline-status {
+  margin-top: 12px;
+  color: #f1c67d;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+footer {
+  text-align: center;
+  padding: 24px;
+  color: #6e8aa3;
+  font-size: 11px;
+}
+
+@media (max-width: 1050px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .side-panel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .offline {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 650px) {
+  .app-shell {
+    padding: 14px;
+  }
+
+  .brand h1 {
+    font-size: 17px;
+  }
+
+  .brand small {
+    font-size: 8px;
+  }
+
+  .top-actions {
+    gap: 7px;
+  }
+
+  .demo-tag {
+    font-size: 9px;
+    padding: 7px;
+  }
+
+  .controls {
+    align-items: stretch;
+  }
+
+  .controls label {
+    min-width: 100%;
+  }
+
+  .primary {
+    width: 100%;
+  }
+
+  .results {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .side-panel {
+    display: flex;
+  }
+
+  .map-title {
+    flex-direction: column;
+  }
+
+  .section-head h2 {
+    font-size: 20px;
+  }
+}
